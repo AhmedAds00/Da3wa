@@ -1,0 +1,54 @@
+/* ===== إضافات الفرح ===== */
+.gate__kind{font-family:var(--display);font-weight:700;font-size:clamp(1.1rem,4.4vw,1.4rem);color:var(--gold);margin:-.8rem 0 1.4rem;letter-spacing:.5px}
+
+.fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:19}
+
+/* حلقتين الجواز بيترسموا */
+.rings{display:block;width:clamp(96px,26vw,130px);height:auto;margin:-.6rem auto .4rem;overflow:visible}
+.ring{fill:none;stroke:url(#goldG);stroke-width:5;stroke-dasharray:190;stroke-dashoffset:190}
+.gem{fill:#fff7e0;stroke:#c39543;stroke-width:1.2;opacity:0;transform-origin:98px 14px;transform-box:view-box}
+body.is-open .ring--a{animation:draw 1.4s ease-out .2s forwards}
+body.is-open .ring--b{animation:draw 1.4s ease-out .7s forwards}
+body.is-open .gem{animation:gem .6s ease 1.9s forwards, twinkle 2.6s ease-in-out 2.6s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes gem{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes twinkle{50%{filter:drop-shadow(0 0 6px #fff3c4) brightness(1.25)}}
+
+.night{margin:-.2rem 0 .2rem;font-size:1rem;color:#8a6a4a;letter-spacing:.5px}
+
+/* كارت المكان */
+.venue{margin-top:0}
+.venue .lead{margin-bottom:.8rem}
+.venue__card{display:flex;align-items:center;gap:1rem;text-align:start;text-decoration:none;color:inherit;
+  max-width:440px;margin:0 auto;padding:.9rem 1rem;border-radius:18px;border:1px solid rgba(185,138,62,.7);
+  background:linear-gradient(135deg,rgba(255,250,240,.75),rgba(234,214,180,.45));
+  box-shadow:0 8px 22px rgba(90,40,20,.12);transition:transform .2s ease,box-shadow .2s ease}
+.venue__card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(90,40,20,.2)}
+.venue__card:active{transform:scale(.98)}
+.venue__map{flex:0 0 auto;width:84px;height:84px;border-radius:14px;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,#fbf3e2,#ead6b4);box-shadow:inset 0 0 0 1px rgba(185,138,62,.5)}
+.venue__map svg{width:100%;height:100%;display:block}
+.venue__road{fill:none;stroke:#d9bf8c;stroke-width:7;stroke-linecap:round}
+.venue__road--thin{stroke-width:4;stroke:#e3cda2}
+.venue__pin{fill:var(--rose);stroke:#6b1022;stroke-width:1.5;transform-origin:60px 70px;transform-box:view-box;animation:drop 2.4s ease-in-out infinite}
+.venue__pulse{fill:none;stroke:var(--rose);stroke-width:2;transform-origin:60px 70px;transform-box:view-box;animation:pulse 2.4s ease-out infinite}
+@keyframes drop{0%,100%{transform:translateY(0)}12%{transform:translateY(-7px)}24%{transform:translateY(0)}}
+@keyframes pulse{0%{transform:translateY(12px) scale(.4);opacity:.9}100%{transform:translateY(12px) scale(2.4);opacity:0}}
+.venue__text{display:flex;flex-direction:column;min-width:0}
+.venue__name{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,5.4vw,1.7rem);line-height:1.3;color:var(--wine)}
+.venue__addr{font-size:1rem;line-height:1.6;color:var(--ink);white-space:pre-line}
+.venue__go{margin-top:.25rem;font-size:.92rem;font-weight:700;color:var(--rose)}
+
+.closing__sig{margin:1rem 0 0;font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--gold)}
+
+/* زفة العروسين: الاسمين مع بعض */
+.bride__name--couple{width:min(100%,560px)}
+.bride__name--couple text{font-size:170px;stroke-dasharray:4200;stroke-dashoffset:4200}
+.bride.is-on .bride__name--couple text{animation:ink-couple 3.4s cubic-bezier(.5,0,.3,1) .6s forwards}
+@keyframes ink-couple{0%{stroke-dashoffset:4200;fill-opacity:0}70%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1;stroke-width:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .ring{stroke-dashoffset:0;animation:none!important}
+  .gem{opacity:1;animation:none!important}
+  .venue__pin,.venue__pulse{animation:none}
+}
