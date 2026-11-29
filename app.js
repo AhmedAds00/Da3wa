@@ -3,7 +3,7 @@
    لو سبته فاضي، الضيف هيختار هو يبعت لمين. */
 const EVENT = {
   title: 'فرح أحمد وجنة',
-  start: '2026-12-08T20:00:00+02:00',
+  start: '2026-12-08T18:00:00+02:00',
   hours: 4,
   venue: 'قاعة دريم - محور صفط اللبن - نزلة صفط - أول طريق كرداسة السياحي',
   mapUrl: 'https://maps.app.goo.gl/uYtN9DNGrM64yGgG7',
@@ -116,7 +116,6 @@ $('#seal').addEventListener('click', () => {
     $('#gate').setAttribute('aria-hidden', 'true');
     soundBtn.hidden = false;
     pages.querySelector('.page').classList.add('is-in');
-    pages.focus({ preventScroll: true });
   }, reduceMotion ? 50 : 1700);
 });
 

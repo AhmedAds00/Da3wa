@@ -31,6 +31,7 @@ body{
 }
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.pages:focus,.pages:focus-visible{outline:none}
 
 /* ===== البوابة ===== */
 .gate{position:fixed;inset:0;z-index:30;display:flex;perspective:1800px}
@@ -85,7 +86,7 @@ body.is-opening .stage,body.is-open .stage{opacity:1}
 .page.is-in .r:nth-child(4){transition-delay:.36s}.page.is-in .r:nth-child(5){transition-delay:.48s}
 .page.is-in .r:nth-child(6){transition-delay:.6s}
 
-.eyebrow{margin:0;font-size:.9rem;font-weight:500;letter-spacing:.25em;color:var(--ink-soft)}
+.eyebrow{margin:0;font-size:.95rem;font-weight:500;color:var(--ink-soft)}
 .title{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,7vw,2.1rem);color:#7a5649;line-height:1.5;text-shadow:var(--press-deep)}
 .body{margin:0;font-size:clamp(1.02rem,4vw,1.15rem);color:var(--ink);line-height:1.9}
 .small-text{font-size:.98rem;color:var(--ink-soft)}
@@ -104,7 +105,7 @@ body.is-opening .stage,body.is-open .stage{opacity:1}
 .medal__shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .medal__in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .medal__day{font-family:var(--text);font-weight:700;font-size:clamp(4rem,20vw,5.4rem);color:#7a5649;margin-top:-.3rem;text-shadow:var(--press-deep)}
-.medal__month{font-size:clamp(1.15rem,5vw,1.4rem);font-weight:500;letter-spacing:.06em;color:var(--ink);margin-top:.3rem}
+.medal__month{font-size:clamp(1.15rem,5vw,1.4rem);font-weight:500;color:var(--ink);margin-top:.3rem}
 .medal__dot{font-size:.7rem;color:var(--line);margin:.4rem 0}
 .medal__year{font-size:1.05rem;letter-spacing:.2em;color:var(--ink-soft)}
 .pills{display:flex;gap:.8rem;margin-top:.4rem}
@@ -134,7 +135,7 @@ body.is-opening .stage,body.is-open .stage{opacity:1}
 /* ٤. العد */
 .big{display:flex;flex-direction:column;align-items:center;line-height:1}
 .big span{font-family:var(--text);font-weight:700;font-size:clamp(5.4rem,28vw,7.6rem);color:#7a5649;text-shadow:var(--press-deep)}
-.big small{font-size:1.1rem;letter-spacing:.3em;color:var(--ink-soft);margin-top:.2rem}
+.big small{font-size:1.15rem;color:var(--ink-soft);margin-top:.2rem}
 .small{display:flex;gap:1.4rem}
 .small div{display:flex;flex-direction:column;align-items:center;line-height:1.2}
 .small span{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums}
@@ -142,7 +143,7 @@ body.is-opening .stage,body.is-open .stage{opacity:1}
 .poem{margin:.6rem 0 0;font-size:1.05rem;color:var(--ink-soft);line-height:1.9}
 
 /* ٥. الفورم */
-.badge{padding:.15rem 1.2rem;border-radius:999px;border:1.5px solid var(--line);font-size:.85rem;letter-spacing:.2em;color:var(--ink-soft);background:rgba(250,240,235,.8)}
+.badge{padding:.15rem 1.2rem;border-radius:999px;border:1.5px solid var(--line);font-size:.9rem;color:var(--ink-soft);background:rgba(250,240,235,.8)}
 .form{display:flex;flex-direction:column;gap:.6rem;width:min(100%,300px);margin-top:.2rem}
 .field{width:100%;padding:.55rem .9rem;border-radius:12px;border:1.5px solid rgba(201,164,147,.8);background:rgba(255,250,247,.85);
   box-shadow:inset 1px 2px 3px rgba(150,110,95,.12);font-size:1rem;resize:none}
