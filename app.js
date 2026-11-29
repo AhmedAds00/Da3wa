@@ -1,8 +1,8 @@
-/* ====== بيانات الفرح: عدّل هنا ======
+/* ====== بيانات الحنة: عدّل هنا ======
    whatsapp: رقم الواتساب اللي هتوصله رسايل التهنئة، بالصيغة الدولية من غير + (مثلاً 201001234567).
    لو سبته فاضي، الضيف هيختار هو يبعت لمين. */
 const EVENT = {
-  title: 'فرح أحمد وجنة',
+  title: 'حنة أحمد وجنة',
   start: '2026-12-08T18:00:00+02:00',
   hours: 4,
   venue: 'قاعة دريم - محور صفط اللبن - نزلة صفط - أول طريق كرداسة السياحي',
@@ -151,7 +151,7 @@ function tick() {
   let diff = target - Date.now();
   if (diff <= 0) {
     cd.d.textContent = ar(0);
-    $('#cdLine').textContent = diff > -EVENT.hours * 36e5 ? 'الفرح دلوقتي! ألف مبروك' : 'ألف مبروك للعروسين';
+    $('#cdLine').textContent = diff > -EVENT.hours * 36e5 ? 'الحنة دلوقتي! ألف مبروك' : 'ألف مبروك للعروسين';
     return clearInterval(timer);
   }
   const d = Math.floor(diff / 864e5); diff -= d * 864e5;
