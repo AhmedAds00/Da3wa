@@ -1,5 +1,5 @@
 /* ====== بيانات الفرح: عدّل هنا ======
-   whatsapp: رقم الواتساب اللي هتوصله ردود الحضور والرسايل، بالصيغة الدولية من غير + (مثلاً 201001234567).
+   whatsapp: رقم الواتساب اللي هتوصله رسايل التهنئة، بالصيغة الدولية من غير + (مثلاً 201001234567).
    لو سبته فاضي، الضيف هيختار هو يبعت لمين. */
 const EVENT = {
   title: 'فرح أحمد وجنة',
@@ -175,7 +175,7 @@ $('#mapBtn').href = EVENT.mapUrl;
     + `&details=${encodeURIComponent('حضوركم يسعدنا وتكتمل به فرحتنا\n' + EVENT.mapUrl)}`;
 })();
 
-/* ===== واتساب: الرسايل وتأكيد الحضور ===== */
+/* ===== واتساب: رسالة للعروسين ===== */
 function sendWhatsApp(text) {
   const url = `https://wa.me/${EVENT.whatsapp}?text=${encodeURIComponent(text)}`;
   const w = window.open(url, '_blank', 'noopener');
@@ -188,23 +188,6 @@ $('#wishForm').addEventListener('submit', e => {
   sendWhatsApp(`💌 رسالة للعروسين أحمد وجنة\nمن: ${name}\n\n${msg}`);
   toast('هيفتح واتساب، دوس إرسال');
 });
-let guests = 1;
-const guestsOut = $('#guests'), countBox = $('#countBox');
-document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
-  guests = Math.min(10, Math.max(1, guests + Number(b.dataset.step)));
-  guestsOut.textContent = ar(guests);
-}));
-document.querySelectorAll('input[name="go"]').forEach(r => r.addEventListener('change', () => {
-  countBox.classList.toggle('is-off', $('input[name="go"]:checked').value === 'no');
-}));
-$('#rsvpForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.currentTarget, name = f.name.value.trim(), yes = f.go.value === 'yes';
-  if (!name) return toast('اكتب اسمك الأول');
-  sendWhatsApp(`✅ تأكيد حضور فرح أحمد وجنة\nالاسم: ${name}\n${yes ? `هحضر إن شاء الله\nعدد الأفراد: ${guests}` : 'للأسف مش هقدر أحضر، ألف مبروك'}`);
-  toast('هيفتح واتساب، دوس إرسال');
-});
-
 let toastT;
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('is-shown');
