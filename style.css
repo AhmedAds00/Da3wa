@@ -31,7 +31,8 @@ body{
 }
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.pages:focus,.pages:focus-visible{outline:none}
+.pages,.page,.pages:focus,.pages:focus-visible{outline:none}
+:focus:not(:focus-visible){outline:none}
 
 /* ===== البوابة ===== */
 .gate{position:fixed;inset:0;z-index:30;display:flex;perspective:1800px}

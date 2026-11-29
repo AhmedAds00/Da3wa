@@ -121,7 +121,6 @@ $('#seal').addEventListener('click', () => {
 
 /* ===== الصفحات ===== */
 const pages = $('#pages'), sections = [...pages.querySelectorAll('.page')], dots = $('#dots'), pill = $('#scrollPill');
-pages.tabIndex = -1;
 sections.forEach((s, i) => {
   const b = document.createElement('button');
   b.type = 'button'; b.setAttribute('aria-label', s.getAttribute('aria-label'));
