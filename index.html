@@ -4,231 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>فرح أحمد وجنة</title>
-<meta name="description" content="يتشرف أحمد وجنة بدعوتكم لحضور حفل زفافهما يوم الثلاثاء ٨ ديسمبر ٢٠٢٦ في قاعة دريم">
+<meta name="description" content="يتشرف أحمد وجنة بدعوتكم لحضور حفل زفافهما يوم الثلاثاء ٨ ديسمبر ٢٠٢٦ الساعة ٨ مساءً في قاعة دريم">
 <meta property="og:title" content="دعوة فرح أحمد وجنة">
-<meta property="og:description" content="الثلاثاء ٨ ديسمبر ٢٠٢٦، قاعة دريم. حضوركم يسعدنا وتكتمل به فرحتنا">
-<meta property="og:image" content="card.jpg">
-<meta name="theme-color" content="#3a0812">
-<link rel="preload" href="fonts/aref-ruqaa-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/amiri-quran-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="wedding.css?v=1">
+<meta property="og:description" content="الثلاثاء ٨ ديسمبر ٢٠٢٦، الساعة ٨ مساءً، قاعة دريم">
+<meta name="theme-color" content="#ecd3c7">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="is-sealed">
 
-<!-- البوابة: ظرف مقفول بختم شمع -->
+<!-- ====== البوابة: بابين عليهم دانتيل وختم ====== -->
 <div class="gate" id="gate">
-  <div class="gate__doors" aria-hidden="true">
-    <div class="door door--right"><div class="door__inner"></div></div>
-    <div class="door door--left"><div class="door__inner"></div></div>
-  </div>
-
-  <div class="gate__content">
-    <p class="gate__to">إلى أحبابنا الغاليين</p>
-    <p class="gate__kind">دعوة لحضور ليلة العمر</p>
-
-    <button class="seal" id="seal" type="button" aria-label="افتح الدعوة">
-      <span class="seal__half seal__half--r" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><use href="#seal-art"/></svg>
-      </span>
-      <span class="seal__half seal__half--l" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><use href="#seal-art"/></svg>
-      </span>
-    </button>
-
-    <p class="gate__hint">اضغط على الختم لفتح الدعوة</p>
-    <p class="gate__note">علّي الصوت عشان تسمع موسيقى الفرح والزفة</p>
-  </div>
+  <div class="door door--r"><svg class="door__lace" aria-hidden="true"><use href="#laceDoor"/></svg></div>
+  <div class="door door--l"><svg class="door__lace" aria-hidden="true"><use href="#laceDoor"/></svg></div>
+  <button class="seal" id="seal" type="button" aria-label="افتح الدعوة">
+    <span class="seal__half seal__half--r"><svg viewBox="0 0 120 160"><use href="#sealArt"/></svg></span>
+    <span class="seal__half seal__half--l"><svg viewBox="0 0 120 160"><use href="#sealArt"/></svg></span>
+  </button>
+  <p class="gate__hint" id="gateHint">اضغط على الختم لفتح الدعوة</p>
 </div>
 
-<!-- زر الصوت -->
-<button class="sound-toggle" id="soundToggle" type="button" aria-label="إيقاف الموسيقى" aria-pressed="true" hidden>
-  <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-  <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-</button>
+<!-- ====== المسرح الثابت: إطار القوس والدانتيل ====== -->
+<div class="stage" aria-hidden="false">
+  <svg class="lace lace--top" aria-hidden="true"><use href="#laceCorner"/></svg>
+  <svg class="lace lace--bottom" aria-hidden="true"><use href="#laceCorner"/></svg>
 
-<!-- طلّة العروسة -->
-<div class="bride" id="bride" hidden role="dialog" aria-modal="true" aria-labelledby="brideTitle">
-  <div class="bride__beam" aria-hidden="true"></div>
-  <div class="bride__content">
-    <p class="bride__title" id="brideTitle">زفة العروسين</p>
-    <svg class="bride__name bride__name--couple" viewBox="0 0 900 230" role="img" aria-label="أحمد وجنة">
-      <text x="450" y="165" text-anchor="middle">أحمد وجنة</text>
+  <div class="arch">
+    <svg class="arch__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M2 99V24C2 21 4 19 7 19H14C16 19 17 18 17 16C17 7 30 1 50 1S83 7 83 16C83 18 84 19 86 19H93C96 19 98 21 98 24V99Z"/>
+      <path class="in" d="M5 97V26C5 24 6 23 8 23H15C18 23 20 21 20 18C21 11 33 5 50 5S79 11 80 18C80 21 82 23 85 23H92C94 23 95 24 95 26V97Z"/>
     </svg>
-    <p class="bride__line">ألف مبروك يا أحمد، ألف مبروك يا جنة<br>بالرفاء والبنين</p>
-    <button class="btn btn--gold" id="brideClose" type="button">رجوع للدعوة</button>
+
+    <main class="pages" id="pages">
+
+      <!-- ١. الأسماء -->
+      <section class="page page--names" aria-label="العروسين">
+        <p class="eyebrow r">دعوة فرح</p>
+        <h1 class="names">
+          <span class="n n--g r">أحمد</span>
+          <span class="and r">و</span>
+          <span class="n n--b r">جنة</span>
+        </h1>
+        <p class="body r">بكل الحب والفرحة<br>يتشرفان بدعوتكم لحضور حفل زفافهما</p>
+        <div class="sprig r" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#sprig"/></svg></div>
+      </section>
+
+      <!-- ٢. التاريخ -->
+      <section class="page page--date" aria-label="الموعد">
+        <p class="eyebrow r">التاريخ</p>
+        <div class="medal r">
+          <svg class="medal__shape" viewBox="0 0 200 260" aria-hidden="true"><use href="#cartouche"/></svg>
+          <div class="medal__in">
+            <span class="medal__day">٨</span>
+            <span class="medal__month">ديسمبر</span>
+            <span class="medal__dot" aria-hidden="true">✦</span>
+            <span class="medal__year">٢٠٢٦</span>
+          </div>
+        </div>
+        <div class="pills r">
+          <span class="pill">الثلاثاء</span>
+          <span class="pill">٨:٠٠ مساءً</span>
+        </div>
+        <p class="hijri r">٢٨ جمادى الآخرة ١٤٤٨ هـ</p>
+        <a class="btn r" id="addCal" href="#" target="_blank" rel="noopener">أضف الموعد لتقويمك</a>
+      </section>
+
+      <!-- ٣. المكان -->
+      <section class="page page--place" aria-label="المكان">
+        <h2 class="title r">المكان</h2>
+        <a class="map r" id="mapLink" href="#" target="_blank" rel="noopener" aria-label="افتح لوكيشن قاعة دريم على الخريطة">
+          <svg class="map__frame" viewBox="0 0 200 230" aria-hidden="true">
+            <defs><clipPath id="mapClip"><path d="M30 14H170L186 30V200L170 216H30L14 200V30Z"/></clipPath></defs>
+            <g clip-path="url(#mapClip)">
+              <rect width="200" height="230" fill="#f4e6de"/>
+              <path d="M-10 150C40 130 70 170 120 150S190 110 220 120V240H-10Z" fill="#cfe1dc"/>
+              <path d="M-10 156C40 136 70 176 120 156S190 116 220 126" fill="none" stroke="#b9d2cb" stroke-width="2"/>
+              <g fill="none"><path d="M-10 70L210 40" stroke="#fff" stroke-width="9"/>
+              <path d="M-10 70L210 40" stroke="#ead7cc" stroke-width="1"/>
+              <path d="M60 -10L90 240" stroke="#fff" stroke-width="7"/>
+              <path d="M150 -10C140 60 160 100 145 240" stroke="#fff" stroke-width="5"/>
+              <path d="M-10 115L210 100" stroke="#fff" stroke-width="4"/></g>
+              <rect x="100" y="70" width="34" height="22" rx="3" fill="#ead7cc"/>
+              <rect x="20" y="80" width="26" height="24" rx="3" fill="#ead7cc"/>
+              <rect x="160" y="60" width="26" height="30" rx="3" fill="#ead7cc"/>
+              <text x="100" y="50" class="map__label" text-anchor="middle" transform="rotate(-7 100 50)">محور صفط اللبن</text>
+              <text x="118" y="190" class="map__label map__label--water">النيل</text>
+            </g>
+            <path d="M30 14H170L186 30V200L170 216H30L14 200V30Z" fill="none" stroke="#c9a493" stroke-width="2"/>
+            <path d="M33 19H167L181 33V197L167 211H33L19 197V33Z" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>
+            <g class="map__pin">
+              <ellipse cx="100" cy="122" rx="7" ry="2.5" fill="#000" opacity=".18"/>
+              <path d="M100 121c-2-3-13-14-13-23a13 13 0 0 1 26 0c0 9-11 20-13 23z" fill="#b5473f"/>
+              <circle cx="100" cy="97" r="4.5" fill="#fff"/>
+            </g>
+          </svg>
+        </a>
+        <div class="plaque r"><span>قاعة دريم</span></div>
+        <p class="addr r">محور صفط اللبن - نزلة صفط<br>أول طريق كرداسة السياحي</p>
+        <a class="btn r" id="mapBtn" href="#" target="_blank" rel="noopener">📍 افتح اللوكيشن</a>
+      </section>
+
+      <!-- ٤. العد التنازلي -->
+      <section class="page page--count" aria-label="العد التنازلي">
+        <p class="eyebrow r">باقي على الفرح</p>
+        <div class="big r"><span id="cdD">٠</span><small>يوم</small></div>
+        <div class="flourish r" aria-hidden="true"><svg viewBox="0 0 160 20"><use href="#sprig"/></svg></div>
+        <div class="small r">
+          <div><span id="cdH">٠</span><small>ساعة</small></div>
+          <div><span id="cdM">٠</span><small>دقيقة</small></div>
+          <div><span id="cdS">٠</span><small>ثانية</small></div>
+        </div>
+        <p class="poem r" id="cdLine">وكل يوم بيعدّي بيقرّبنا<br>من أحلى ليلة في عمرنا</p>
+      </section>
+
+      <!-- ٥. رسالة للعروسين -->
+      <section class="page page--wish" aria-label="رسالة للعروسين">
+        <div class="badge r">رسالة</div>
+        <h2 class="title r">قول للعروسين كلمة حلوة</h2>
+        <p class="body small-text r">دعوة، تهنئة، أو ذكرى بتحبها معاهم</p>
+        <form class="form r" id="wishForm">
+          <input class="field" name="name" type="text" placeholder="اسمك" autocomplete="name" required>
+          <textarea class="field" name="msg" rows="4" placeholder="اكتب رسالتك هنا..." required></textarea>
+          <button class="btn btn--solid" type="submit">ابعت الرسالة 💌</button>
+        </form>
+      </section>
+
+      <!-- ٦. تأكيد الحضور -->
+      <section class="page page--rsvp" aria-label="تأكيد الحضور">
+        <div class="badge r">RSVP</div>
+        <h2 class="title r">تأكيد الحضور</h2>
+        <p class="body small-text r">يا ريت تأكدلنا قبل يوم ١ ديسمبر</p>
+        <form class="form r" id="rsvpForm">
+          <input class="field" name="name" type="text" placeholder="الاسم" autocomplete="name" required>
+          <label class="radio"><input type="radio" name="go" value="yes" checked><span>هحضر إن شاء الله</span></label>
+          <label class="radio"><input type="radio" name="go" value="no"><span>للأسف مش هقدر أحضر</span></label>
+          <div class="count" id="countBox">
+            <span class="count__label">عدد الأفراد</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="أقل">−</button>
+              <output id="guests">١</output>
+              <button type="button" data-step="1" aria-label="أكتر">+</button>
+            </div>
+          </div>
+          <button class="btn btn--solid" type="submit">ابعت التأكيد</button>
+        </form>
+      </section>
+
+      <!-- ٧. الختام -->
+      <section class="page page--end" aria-label="الختام">
+        <div class="end-names r"><span>أحمد</span><em>و</em><span>جنة</span></div>
+        <div class="sprig r" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#sprig"/></svg></div>
+        <p class="end-date r">٨ . ١٢ . ٢٠٢٦</p>
+        <p class="body r">حضوركم يسعدنا وتكتمل به فرحتنا</p>
+      </section>
+
+    </main>
   </div>
+
+  <button class="scroll-pill" id="scrollPill" type="button">اسحب لتحت <span aria-hidden="true">↓</span></button>
+  <nav class="dots" id="dots" aria-label="أقسام الدعوة"></nav>
 </div>
 
-<canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
-<canvas class="petals" id="petals" aria-hidden="true"></canvas>
+<button class="sound" id="sound" type="button" aria-pressed="true" aria-label="إيقاف الموسيقى" hidden>
+  <svg class="on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+<audio id="music" src="zaffa.mp3" loop preload="auto" playsinline></audio>
+<div class="toast" id="toast" role="status"></div>
 
-<main class="card" id="card" aria-hidden="true">
-  <div class="card__frame">
-    <svg class="corner corner--tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#corner"/></svg>
-    <svg class="corner corner--tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#corner"/></svg>
-    <svg class="corner corner--br" viewBox="0 0 120 120" aria-hidden="true"><use href="#corner"/></svg>
-    <svg class="corner corner--bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#corner"/></svg>
-
-    <header class="opening">
-      <p class="basmala">بسم الله الرحمن الرحيم</p>
-      <blockquote class="verse">
-        <p>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
-        <cite>سورة الروم، الآية ٢١</cite>
-      </blockquote>
-    </header>
-
-    <button class="divider heart-btn" type="button" aria-label="قلب ذهبي، اضغط لتسمع رنة">
-      <svg viewBox="0 0 300 24" aria-hidden="true"><use href="#divider"/></svg>
-    </button>
-
-    <section class="couple" aria-labelledby="names-title">
-      <svg class="rings" viewBox="0 0 160 90" aria-hidden="true">
-        <circle class="ring ring--a" cx="62" cy="50" r="30"/>
-        <circle class="ring ring--b" cx="98" cy="50" r="30"/>
-        <path class="gem" d="M90 14l8-8 8 8-8 9z"/>
-      </svg>
-      <p class="lead">يتشرفان بدعوتكم لحضور</p>
-      <h1 class="event">حفل زفافهما</h1>
-      <p class="night">ليلة العمر ✦ ليلة الفرح</p>
-      <h2 id="names-title" class="sr-only">أحمد وجنة</h2>
-
-      <div class="names" aria-hidden="true">
-        <svg class="name name--groom" viewBox="0 0 520 230">
-          <text x="260" y="175" text-anchor="middle">أحمد</text>
-        </svg>
-        <span class="amp">&amp;</span>
-        <svg class="name name--bride" viewBox="0 0 520 230">
-          <text x="260" y="160" text-anchor="middle">جنة</text>
-        </svg>
-      </div>
-    </section>
-
-    <button class="divider heart-btn" type="button" aria-label="قلب ذهبي، اضغط لتسمع رنة">
-      <svg viewBox="0 0 300 24" aria-hidden="true"><use href="#divider"/></svg>
-    </button>
-
-    <section class="when" aria-label="موعد الحفل">
-      <p class="lead">وذلك بمشيئة الله تعالى</p>
-      <div class="date">
-        <div class="date__side">
-          <span class="date__label">اليوم</span>
-          <span class="date__value">الثلاثاء</span>
-        </div>
-        <div class="date__main">
-          <span class="date__day">٨</span>
-          <span class="date__month">ديسمبر ٢٠٢٦</span>
-        </div>
-        <div class="date__side">
-          <span class="date__label">هجريًا</span>
-          <span class="date__value">٢٨ جمادى الآخرة ١٤٤٨ هـ</span>
-        </div>
-      </div>
-      <p class="time" id="timeLine" hidden></p>
-
-      <div class="countdown" id="countdown" aria-live="off">
-        <p class="countdown__title" id="countdownTitle">باقي على الفرح</p>
-        <div class="countdown__grid">
-          <div><span data-cd="d">٠</span><small>يوم</small></div>
-          <div><span data-cd="h">٠</span><small>ساعة</small></div>
-          <div><span data-cd="m">٠</span><small>دقيقة</small></div>
-          <div><span data-cd="s">٠</span><small>ثانية</small></div>
-        </div>
-      </div>
-    </section>
-
-    <button class="divider heart-btn" type="button" aria-label="قلب ذهبي، اضغط لتسمع رنة">
-      <svg viewBox="0 0 300 24" aria-hidden="true"><use href="#divider"/></svg>
-    </button>
-
-    <section class="venue" id="venue" hidden aria-label="مكان الحفل">
-      <p class="lead">ومكان الفرح</p>
-      <a class="venue__card" id="venueLink" href="#" target="_blank" rel="noopener">
-        <span class="venue__map" aria-hidden="true">
-          <svg viewBox="0 0 120 120">
-            <path class="venue__road" d="M-10 92C30 70 50 96 80 74S118 40 132 46"/>
-            <path class="venue__road venue__road--thin" d="M18 -6C26 30 52 40 46 70S60 112 54 130"/>
-            <circle class="venue__pulse" cx="60" cy="58" r="10"/>
-            <path class="venue__pin" d="M60 70c-2-3-16-17-16-29a16 16 0 0 1 32 0c0 12-14 26-16 29z"/>
-            <circle cx="60" cy="41" r="6" fill="#f7ecda"/>
-          </svg>
-        </span>
-        <span class="venue__text">
-          <span class="venue__name" id="venueName"></span>
-          <span class="venue__addr" id="venueAddr"></span>
-          <span class="venue__go">📍 اضغط وافتح اللوكيشن</span>
-        </span>
-      </a>
-    </section>
-
-    <div class="actions">
-      <button class="btn btn--gold" id="zaffaBtn" type="button">شغّل زفة العروسين</button>
-      <button class="btn btn--wine" id="celebrate" type="button">شاركنا الفرحة</button>
-      <button class="btn btn--ghost" id="addCal" type="button">أضف الموعد لتقويمك</button>
-      <a class="btn btn--ghost" id="mapBtn" href="#" target="_blank" rel="noopener">افتح اللوكيشن على الخريطة</a>
-      <a class="btn btn--ghost" href="card.jpg" download="ahmed-janna-wedding.jpg">احفظ كارت الدعوة</a>
-    </div>
-
-    <footer class="closing">
-      <p class="closing__line">حضوركم يسعدنا وتكتمل به فرحتنا</p>
-      <p class="closing__dua">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
-      <p class="closing__sig">أحمد ♥ جنة</p>
-    </footer>
-  </div>
-</main>
-
-<!-- رسومات مشتركة -->
+<!-- ====== رسومات مشتركة ====== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <radialGradient id="wax" cx="38%" cy="32%" r="75%">
-      <stop offset="0" stop-color="#c22a40"/>
-      <stop offset=".45" stop-color="#8e1426"/>
-      <stop offset="1" stop-color="#4a0712"/>
-    </radialGradient>
-    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f3dc9c"/>
-      <stop offset=".5" stop-color="#c39543"/>
-      <stop offset="1" stop-color="#8a6224"/>
-    </linearGradient>
-    <filter id="emboss" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/>
-      <feOffset in="b" dx="-1.2" dy="-1.2" result="hi"/>
-      <feOffset in="b" dx="1.4" dy="1.6" result="lo"/>
-      <feFlood flood-color="#ff8a9a" flood-opacity=".55"/><feComposite in2="hi" operator="in" result="hiC"/>
-      <feFlood flood-color="#2a0309" flood-opacity=".8"/><feComposite in2="lo" operator="in" result="loC"/>
+    <!-- نقش بارز: ظل غامق تحت ولمعة فوق -->
+    <filter id="emboss" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".9" result="b"/>
+      <feOffset in="b" dx="1.3" dy="1.6" result="lo"/>
+      <feOffset in="b" dx="-1" dy="-1.1" result="hi"/>
+      <feFlood flood-color="#ad8170" flood-opacity=".85"/><feComposite in2="lo" operator="in" result="loC"/>
+      <feFlood flood-color="#fffaf7" flood-opacity=".95"/><feComposite in2="hi" operator="in" result="hiC"/>
       <feMerge><feMergeNode in="loC"/><feMergeNode in="hiC"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <radialGradient id="sealG" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#fffaf6"/><stop offset=".7" stop-color="#f1dfd5"/><stop offset="1" stop-color="#dcc0b2"/>
+    </radialGradient>
 
-    <g id="seal-art">
-      <path fill="url(#wax)" d="M100 6c12 0 18 7 28 9s20-1 27 7 3 17 8 26 15 13 15 25-9 15-10 26 7 19 1 29-17 8-25 15-8 17-19 21-17-4-25-3-15 9-26 6-12-11-21-15-19-3-24-12 1-17-3-26S9 120 9 108s9-16 10-27-6-19 0-29 17-7 24-14 7-18 18-22 17 3 25 1 2-11 14-11z"/>
-      <circle cx="100" cy="100" r="62" fill="none" stroke="#5a0815" stroke-width="5" opacity=".55"/>
-      <circle cx="100" cy="100" r="62" fill="none" stroke="#d4485c" stroke-width="1.2" opacity=".5" transform="translate(-1.5 -1.5)"/>
-      <g filter="url(#emboss)">
-        <text x="100" y="118" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="56" fill="#7d0f20">أ ج</text>
+    <g id="sealArt">
+      <ellipse cx="60" cy="80" rx="52" ry="72" fill="url(#sealG)" stroke="#d8bcae" stroke-width="2"/>
+      <ellipse cx="60" cy="80" rx="44" ry="63" fill="none" stroke="#e6cfc3" stroke-width="1.5"/>
+      <g filter="url(#emboss)" fill="#f1e0d6">
+        <path d="M60 128V52" stroke="#ecd8cd" stroke-width="2.4" fill="none"/>
+        <path d="M60 100c-10-4-16-12-17-22 9 3 15 10 17 22zM60 88c9-4 15-12 16-21-9 3-14 10-16 21zM60 76c-8-4-12-10-12-18 7 3 11 9 12 18zM60 66c7-3 10-9 10-16-6 3-9 8-10 16z"/>
+        <text x="60" y="146" text-anchor="middle" font-family="Aref Ruqaa,serif" font-size="17" font-weight="700" fill="#b58e7e">أ ج</text>
       </g>
-      <ellipse cx="72" cy="58" rx="22" ry="10" fill="#fff" opacity=".12" transform="rotate(-30 72 58)"/>
     </g>
 
-    <g id="corner" fill="none" stroke="url(#goldG)" stroke-linecap="round">
-      <path d="M6 114V30C6 16 16 6 30 6h84" stroke-width="2"/>
-      <path d="M14 114V36c0-12 10-22 22-22h78" stroke-width="1"/>
-      <path d="M30 30c18 0 26 8 26 24 0-14-10-20-22-14M30 30c0 18 8 26 24 26-14 0-20-10-14-22" stroke-width="1.4"/>
-      <path d="M56 54c10-6 22-4 30 4M54 56c-6 10-4 22 4 30" stroke-width="1.2"/>
-      <circle cx="30" cy="30" r="4" fill="url(#goldG)" stroke="none"/>
-      <path d="M86 58c6 2 10 0 12-4M58 86c2 6 0 10-4 12" stroke-width="1"/>
+    <!-- كارتوش الميدالية -->
+    <g id="cartouche" fill="none">
+      <path d="M100 6c10 0 14 10 26 12 14 2 26 4 34 14 10 12 8 26 12 40 3 12 12 18 12 30v44c0 12-9 18-12 30-4 14-2 28-12 40-8 10-20 12-34 14-12 2-16 12-26 12s-14-10-26-12c-14-2-26-4-34-14-10-12-8-26-12-40-3-12-12-18-12-30v-44c0-12 9-18 12-30 4-14 2-28 12-40 8-10 20-12 34-14 12-2 16-12 26-12z" fill="#f6e9e2" stroke="#c9a493" stroke-width="2"/>
+      <path d="M100 18c8 0 12 8 22 10 12 2 22 4 28 12 8 10 7 22 10 34 3 10 10 15 10 26v40c0 11-7 16-10 26-3 12-2 24-10 34-6 8-16 10-28 12-10 2-14 10-22 10s-12-8-22-10c-12-2-22-4-28-12-8-10-7-22-10-34-3-10-10-15-10-26v-40c0-11 7-16 10-26 3-12 2-24 10-34 6-8 16-10 28-12 10-2 14-10 22-10z" stroke="#fff" stroke-width="1.4"/>
+      <circle cx="100" cy="8" r="5" fill="#f1dfd5" stroke="#c9a493" stroke-width="1.2" filter="url(#emboss)"/>
+      <circle cx="100" cy="252" r="5" fill="#f1dfd5" stroke="#c9a493" stroke-width="1.2" filter="url(#emboss)"/>
     </g>
 
-    <g id="divider">
-      <path d="M10 12h112M178 12h112" stroke="#c39543" stroke-width="1.2"/>
-      <circle cx="122" cy="12" r="2.4" fill="#c39543"/><circle cx="178" cy="12" r="2.4" fill="#c39543"/>
-      <circle cx="110" cy="12" r="1.4" fill="#c39543"/><circle cx="190" cy="12" r="1.4" fill="#c39543"/>
-      <path class="heart" d="M150 21c-1-1-12-8-12-14.5 0-3.3 2.6-5.5 5.6-5.5 2.8 0 4.8 1.6 6.4 3.6 1.6-2 3.6-3.6 6.4-3.6 3 0 5.6 2.2 5.6 5.5C162 13 151 20 150 21z" fill="url(#goldG)"/>
+    <g id="sprig" fill="none" stroke="#b9917f" stroke-width="1" stroke-linecap="round">
+      <path d="M8 10H50M70 10H112"/>
+      <path d="M60 4c-3 2-4 4-4 6s1 4 4 6c3-2 4-4 4-6s-1-4-4-6z" fill="#c9a493" stroke="none"/>
+      <circle cx="50" cy="10" r="1.6" fill="#b9917f" stroke="none"/><circle cx="70" cy="10" r="1.6" fill="#b9917f" stroke="none"/>
     </g>
   </defs>
 </svg>
 
-<script src="sound.js?v=6"></script>
-<script src="app.js?v=6"></script>
-<script src="zaffa-audio.js?v=6" async></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

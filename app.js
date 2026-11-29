@@ -1,341 +1,212 @@
-/* ====== بيانات الحفل: عدّل هنا ======
-   time: ساعة الحفل بنظام ٢٤ ساعة، مثلاً "19:30". سيبها فاضية لو مش محددة.
-   venue: اسم المكان ورابط جوجل ماب. لو فاضيين، قسم المكان مش هيظهر. */
+/* ====== بيانات الفرح: عدّل هنا ======
+   whatsapp: رقم الواتساب اللي هتوصله ردود الحضور والرسايل، بالصيغة الدولية من غير + (مثلاً 201001234567).
+   لو سبته فاضي، الضيف هيختار هو يبعت لمين. */
 const EVENT = {
-  date: '2026-12-08',
-  time: '20:00',
-  tz: '+02:00', // توقيت مصر
-  venue: {
-    name: 'قاعة دريم',
-    address: 'محور صفط اللبن - نزلة صفط\nأول طريق كرداسة السياحي',
-    mapUrl: 'https://maps.app.goo.gl/uYtN9DNGrM64yGgG7',
-  },
   title: 'فرح أحمد وجنة',
+  start: '2026-12-08T20:00:00+02:00',
+  hours: 4,
+  venue: 'قاعة دريم - محور صفط اللبن - نزلة صفط - أول طريق كرداسة السياحي',
+  mapUrl: 'https://maps.app.goo.gl/uYtN9DNGrM64yGgG7',
+  whatsapp: '',
 };
 
 const $ = s => document.querySelector(s);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ar = n => new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n);
 
-/* ===== فتح الختم ===== */
-const seal = $('#seal'), gate = $('#gate'), card = $('#card'), toggle = $('#soundToggle');
-seal.addEventListener('click', async () => {
-  if (document.body.classList.contains('is-opening')) return;
-  Sound.sealBreak();
-  document.body.classList.add('is-opening');
-  card.removeAttribute('aria-hidden');
-  setTimeout(() => Sound.startMusic(), 900);
-  setTimeout(() => Sound.preloadZaffa(), 2500);
+/* ===== دانتيل بارز متولّد (ورد وورق ولولي) ===== */
+(function buildLace() {
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const P = '#f7ebe4', L = '#e0c4b6';
 
-  try { await document.fonts.load('700 100px "Aref Ruqaa"'); } catch (e) {}
-  const openMs = reduceMotion ? 50 : 1700;
-  setTimeout(() => {
-    document.body.classList.remove('is-sealed');
-    document.body.classList.add('is-open', 'is-writing');
-    gate.setAttribute('aria-hidden', 'true');
-    toggle.hidden = false;
-    $('.basmala').setAttribute('tabindex', '-1');
-    $('.basmala').focus({ preventScroll: true });
-    Petals.start();
-    Fireworks.show(5);
-  }, openMs);
-}, { once: false });
+  function rose(x, y, r) {
+    let s = '';
+    const n = 5, rot = rnd() * 6.28;
+    for (let i = 0; i < n; i++) {
+      const a = rot + (i / n) * 6.28, px = x + Math.cos(a) * r * .55, py = y + Math.sin(a) * r * .55;
+      s += `<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(r * .62).toFixed(1)}" ry="${(r * .46).toFixed(1)}" transform="rotate(${(a * 57.3).toFixed(0)} ${px.toFixed(1)} ${py.toFixed(1)})" fill="${P}" stroke="${L}" stroke-width=".7"/>`;
+    }
+    s += `<circle cx="${x}" cy="${y}" r="${(r * .62).toFixed(1)}" fill="${P}" stroke="${L}" stroke-width=".7"/>`;
+    // لفّة الوردة من جوه
+    let d = '', k = r * .5;
+    for (let t = 0; t < 14; t++) {
+      const a = t * .9 + rot, rr = k * (1 - t / 15);
+      d += (t ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1);
+    }
+    s += `<path d="${d}" fill="none" stroke="${L}" stroke-width=".8" stroke-linejoin="round"/>`;
+    return s;
+  }
+  function leaf(x, y, len, ang) {
+    const w = len * .38;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(0)})">
+      <path d="M0 0C${w} ${-len * .3} ${w} ${-len * .75} 0 ${-len}C${-w} ${-len * .75} ${-w} ${-len * .3} 0 0Z" fill="${P}" stroke="${L}" stroke-width=".7"/>
+      <path d="M0 -2V${(-len * .85).toFixed(1)}" stroke="${L}" stroke-width=".6"/></g>`;
+  }
+  function sprig(x, y, len, ang) {
+    let s = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(0)})"><path d="M0 0V${-len}" stroke="${L}" stroke-width=".8" fill="none"/>`;
+    for (let i = 1; i < 6; i++) {
+      const yy = -len * i / 6, sz = 4 + (6 - i);
+      s += `<ellipse cx="${sz * .7}" cy="${yy}" rx="${sz}" ry="${sz * .45}" transform="rotate(-35 ${sz * .7} ${yy})" fill="${P}" stroke="${L}" stroke-width=".6"/>`;
+      s += `<ellipse cx="${-sz * .7}" cy="${yy}" rx="${sz}" ry="${sz * .45}" transform="rotate(35 ${-sz * .7} ${yy})" fill="${P}" stroke="${L}" stroke-width=".6"/>`;
+    }
+    return s + `<circle cx="0" cy="${-len - 3}" r="2.6" fill="${P}" stroke="${L}" stroke-width=".6"/></g>`;
+  }
+  const pearl = (x, y, r) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fbf3ee" stroke="${L}" stroke-width=".5"/>`;
 
-/* ===== زر الصوت ===== */
-toggle.addEventListener('click', () => {
-  const nowMuted = !Sound.muted;
-  Sound.setMuted(nowMuted);
-  toggle.setAttribute('aria-pressed', String(!nowMuted));
-  toggle.setAttribute('aria-label', nowMuted ? 'تشغيل الموسيقى' : 'إيقاف الموسيقى');
+  // ركن: الورد متجمّع عند (300,0) ويقل كل ما نبعد
+  let corner = '';
+  for (let i = 0; i < 46; i++) {
+    const a = rnd() * Math.PI / 2, d = 30 + Math.pow(rnd(), 1.4) * 230;
+    const x = 300 - Math.sin(a) * d, y = Math.cos(a) * d * .9;
+    const t = rnd();
+    if (t < .2) corner += sprig(x, y, 26 + rnd() * 30, 180 + rnd() * 90);
+    else if (t < .55) corner += leaf(x, y, 14 + rnd() * 16, rnd() * 360);
+    else corner += pearl(x, y, 1.5 + rnd() * 2.2);
+  }
+  const roses = [[268, 36, 34], [214, 24, 25], [284, 100, 27], [230, 78, 20], [180, 46, 15], [276, 162, 17], [150, 18, 13], [246, 130, 13], [118, 30, 9], [290, 220, 11], [200, 104, 10]];
+  roses.forEach(([x, y, r]) => { corner += leaf(x - r, y + r * .4, r * 1.2, 200 + rnd() * 60) + leaf(x + r * .3, y + r, r * 1.1, 120 + rnd() * 60); });
+  roses.forEach(([x, y, r]) => { corner += rose(x, y, r); });
+
+  // باب: فرع طالع على الحافة الخارجية + باقة فوق وتحت
+  let door = '';
+  for (let y = 840; y > -40; y -= 46) {
+    const x = 178 + Math.sin(y / 70) * 10;
+    door += leaf(x, y, 22 + rnd() * 10, -40 - rnd() * 40) + leaf(x - 4, y - 18, 18 + rnd() * 8, 30 + rnd() * 40);
+    if (rnd() < .5) door += pearl(x - 20 - rnd() * 20, y - rnd() * 20, 1.6 + rnd() * 1.6);
+    if (rnd() < .35) door += sprig(x - 6, y, 30 + rnd() * 20, -20 - rnd() * 40);
+  }
+  [[166, 70, 32], [126, 36, 21], [186, 140, 22], [110, 100, 14], [176, 290, 20], [150, 330, 12], [168, 500, 26], [134, 550, 16], [176, 690, 30], [132, 740, 20], [182, 790, 16]]
+    .forEach(([x, y, r]) => { door += leaf(x - r, y, r * 1.3, 220 + rnd() * 50) + leaf(x, y + r, r * 1.2, 150 + rnd() * 50) + rose(x, y, r); });
+
+  const defs = document.querySelector('svg defs');
+  defs.insertAdjacentHTML('beforeend',
+    `<symbol id="laceCorner" viewBox="0 0 300 300"><g filter="url(#emboss)">${corner}</g></symbol>` +
+    `<symbol id="laceDoor" viewBox="0 0 200 800" preserveAspectRatio="xMaxYMid slice"><g filter="url(#emboss)">${door}</g></symbol>`);
+  document.querySelectorAll('use[href="#laceCorner"],use[href="#laceDoor"]').forEach(u => { u.setAttribute('width', '100%'); u.setAttribute('height', '100%'); });
+})();
+
+/* ===== الموسيقى ===== */
+const music = $('#music'), soundBtn = $('#sound');
+let wantSound = true;
+function playMusic() {
+  music.volume = .85;
+  const p = music.play();
+  if (p && p.catch) p.catch(() => { soundBtn.setAttribute('aria-pressed', 'false'); wantSound = false; });
+}
+soundBtn.addEventListener('click', () => {
+  wantSound = music.paused;
+  if (wantSound) playMusic(); else music.pause();
+  soundBtn.setAttribute('aria-pressed', String(wantSound));
+  soundBtn.setAttribute('aria-label', wantSound ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى');
 });
-// إيقاف الصوت لما الصفحة تختفي (قفل الشاشة أو تبديل التبويب)
 document.addEventListener('visibilitychange', () => {
   if (!document.body.classList.contains('is-open')) return;
-  if (document.hidden) Sound.setMuted(true);
-  else if (toggle.getAttribute('aria-pressed') === 'true') Sound.setMuted(false);
+  if (document.hidden) music.pause(); else if (wantSound) playMusic();
 });
 
-/* ===== القلوب الذهبية ===== */
-document.querySelectorAll('.heart-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    Sound.chime();
-    btn.classList.remove('is-ringing'); void btn.offsetWidth; btn.classList.add('is-ringing');
-    const r = btn.getBoundingClientRect();
-    Petals.burst(r.left + r.width / 2, r.top + r.height / 2, 14);
+/* ===== فتح الباب ===== */
+$('#seal').addEventListener('click', () => {
+  if (document.body.classList.contains('is-opening')) return;
+  document.body.classList.add('is-opening');
+  playMusic();
+  setTimeout(() => {
+    document.body.classList.remove('is-sealed');
+    document.body.classList.add('is-open');
+    $('#gate').setAttribute('aria-hidden', 'true');
+    soundBtn.hidden = false;
+    pages.querySelector('.page').classList.add('is-in');
+    pages.focus({ preventScroll: true });
+  }, reduceMotion ? 50 : 1700);
+});
+
+/* ===== الصفحات ===== */
+const pages = $('#pages'), sections = [...pages.querySelectorAll('.page')], dots = $('#dots'), pill = $('#scrollPill');
+pages.tabIndex = -1;
+sections.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', s.getAttribute('aria-label'));
+  b.addEventListener('click', () => s.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }));
+  dots.appendChild(b);
+});
+let current = 0;
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio > .55) {
+      if (document.body.classList.contains('is-open')) e.target.classList.add('is-in');
+      current = sections.indexOf(e.target);
+      [...dots.children].forEach((d, i) => d.setAttribute('aria-current', String(i === current)));
+      pill.classList.toggle('is-last', current === sections.length - 1);
+    }
   });
+}, { root: pages, threshold: [.55, .9] });
+sections.forEach(s => io.observe(s));
+pill.addEventListener('click', () => {
+  const next = sections[Math.min(current + 1, sections.length - 1)];
+  next.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
 });
-
-/* ===== شاركنا الفرحة ===== */
-$('#celebrate').addEventListener('click', e => {
-  Sound.celebrate();
-  const r = e.currentTarget.getBoundingClientRect();
-  Petals.burst(r.left + r.width / 2, r.top, 70);
-  setTimeout(() => Petals.rain(60), 700);
-  Fireworks.show(4);
-});
-
-/* ===== زفة طلّة العروسة ===== */
-const bride = $('#bride'), zaffaBtn = $('#zaffaBtn');
-function openBride() {
-  bride.hidden = false;
-  document.body.classList.add('is-zaffa');
-  requestAnimationFrame(() => requestAnimationFrame(() => bride.classList.add('is-on')));
-  $('#brideClose').focus({ preventScroll: true });
-  Sound.zaffa({
-    onBeat(strong) {
-      bride.classList.add('is-beat');
-      setTimeout(() => bride.classList.remove('is-beat'), 140);
-      if (strong) Petals.burst(innerWidth / 2, innerHeight * .42, 6);
-    },
-    onEnd() { Petals.rain(70); Fireworks.show(6); closeBride(true); },
-  });
-  setTimeout(() => Petals.rain(50), 900);
-  setTimeout(() => Fireworks.show(3), 1500);
-}
-function closeBride(ended) {
-  if (bride.hidden) return;
-  if (!ended) Sound.stopZaffa();
-  bride.classList.remove('is-on');
-  document.body.classList.remove('is-zaffa');
-  setTimeout(() => { bride.hidden = true; }, ended ? 1200 : 600);
-  zaffaBtn.focus({ preventScroll: true });
-}
-zaffaBtn.addEventListener('click', openBride);
-$('#brideClose').addEventListener('click', () => closeBride(false));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bride.hidden) closeBride(false); });
 
 /* ===== العد التنازلي ===== */
-const startISO = `${EVENT.date}T${EVENT.time || '00:00'}:00${EVENT.tz}`;
-const target = new Date(startISO).getTime();
-if (EVENT.time) {
-  const [h, mi] = EVENT.time.split(':').map(Number);
-  const h12 = ((h + 11) % 12) + 1;
-  const part = h < 12 ? 'صباحًا' : (h < 17 ? 'ظهرًا' : 'مساءً');
-  const tl = $('#timeLine');
-  tl.textContent = `الساعة ${ar(h12)}${mi ? ':' + ar(String(mi).padStart(2, '0')) : ''} ${part}`;
-  tl.hidden = false;
-}
-const cd = { d: $('[data-cd="d"]'), h: $('[data-cd="h"]'), m: $('[data-cd="m"]'), s: $('[data-cd="s"]') };
+const target = new Date(EVENT.start).getTime();
+const cd = { d: $('#cdD'), h: $('#cdH'), m: $('#cdM'), s: $('#cdS') };
 function tick() {
-  let diff = Math.max(0, target - Date.now());
-  const dayEnd = new Date(`${EVENT.date}T23:59:59${EVENT.tz}`).getTime();
-  if (diff === 0) {
-    $('#countdownTitle').textContent = Date.now() <= dayEnd ? 'النهارده اليوم الكبير، ألف مبروك' : 'ألف مبروك للعروسين';
-    $('.countdown__grid').hidden = true;
-    return clearInterval(cdTimer);
+  let diff = target - Date.now();
+  if (diff <= 0) {
+    cd.d.textContent = ar(0);
+    $('#cdLine').textContent = diff > -EVENT.hours * 36e5 ? 'الفرح دلوقتي! ألف مبروك' : 'ألف مبروك للعروسين';
+    return clearInterval(timer);
   }
   const d = Math.floor(diff / 864e5); diff -= d * 864e5;
   const h = Math.floor(diff / 36e5); diff -= h * 36e5;
   const m = Math.floor(diff / 6e4); diff -= m * 6e4;
-  const s = Math.floor(diff / 1e3);
-  cd.d.textContent = ar(d); cd.h.textContent = ar(h); cd.m.textContent = ar(m); cd.s.textContent = ar(s);
+  cd.d.textContent = ar(d); cd.h.textContent = ar(h); cd.m.textContent = ar(m); cd.s.textContent = ar(Math.floor(diff / 1e3));
 }
-const cdTimer = setInterval(tick, 1000); tick();
+const timer = setInterval(tick, 1000); tick();
 
-/* ===== المكان ===== */
-if (EVENT.venue.name || EVENT.venue.mapUrl) {
-  $('#venue').hidden = false;
-  $('#venueName').textContent = EVENT.venue.name;
-  $('#venueAddr').textContent = EVENT.venue.address || '';
-  if (EVENT.venue.mapUrl) {
-    $('#venueLink').href = EVENT.venue.mapUrl;
-    $('#mapBtn').href = EVENT.venue.mapUrl;
-  } else {
-    $('#venueLink').removeAttribute('href'); $('#mapBtn').hidden = true;
-  }
-} else { $('#mapBtn').hidden = true; }
-const venueFull = [EVENT.venue.name, (EVENT.venue.address || '').replace(/\n/g, ' - ')].filter(Boolean).join('، ');
+/* ===== الخريطة والتقويم ===== */
+$('#mapLink').href = EVENT.mapUrl;
+$('#mapBtn').href = EVENT.mapUrl;
+(() => {
+  const s = new Date(target), e = new Date(target + EVENT.hours * 36e5);
+  const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  $('#addCal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + `&text=${encodeURIComponent(EVENT.title)}&dates=${f(s)}/${f(e)}`
+    + `&location=${encodeURIComponent(EVENT.venue)}`
+    + `&details=${encodeURIComponent('حضوركم يسعدنا وتكتمل به فرحتنا\n' + EVENT.mapUrl)}`;
+})();
 
-/* ===== إضافة للتقويم (ملف ics) ===== */
-$('#addCal').addEventListener('click', () => {
-  const ymd = EVENT.date.replace(/-/g, '');
-  let when;
-  if (EVENT.time) {
-    const start = new Date(startISO), end = new Date(start.getTime() + 3 * 36e5);
-    const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    when = `DTSTART:${f(start)}\r\nDTEND:${f(end)}`;
-  } else {
-    const next = new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6) + 1));
-    when = `DTSTART;VALUE=DATE:${ymd}\r\nDTEND;VALUE=DATE:${next.toISOString().slice(0, 10).replace(/-/g, '')}`;
-  }
-  const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//wedding-invite//AR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-    `UID:wedding-ahmed-janna-${ymd}@invite`,
-    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
-    when, `SUMMARY:${EVENT.title}`,
-    venueFull ? `LOCATION:${venueFull}` : '',
-    `DESCRIPTION:حضوركم يسعدنا وتكتمل به فرحتنا${EVENT.venue.mapUrl ? '\\n' + EVENT.venue.mapUrl : ''}`,
-    'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:بكرة ${EVENT.title}`, 'END:VALARM',
-    'END:VEVENT', 'END:VCALENDAR',
-  ].filter(Boolean).join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-  a.download = 'wedding-ahmed-janna.ics';
-  document.body.appendChild(a); a.click(); a.remove();
-  toast('افتح الملف عشان يتضاف الموعد لتقويمك');
+/* ===== واتساب: الرسايل وتأكيد الحضور ===== */
+function sendWhatsApp(text) {
+  const url = `https://wa.me/${EVENT.whatsapp}?text=${encodeURIComponent(text)}`;
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w) location.href = url;
+}
+$('#wishForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.currentTarget, name = f.name.value.trim(), msg = f.msg.value.trim();
+  if (!name || !msg) return toast('اكتب اسمك ورسالتك الأول');
+  sendWhatsApp(`💌 رسالة للعروسين أحمد وجنة\nمن: ${name}\n\n${msg}`);
+  toast('هيفتح واتساب، دوس إرسال');
+});
+let guests = 1;
+const guestsOut = $('#guests'), countBox = $('#countBox');
+document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+  guests = Math.min(10, Math.max(1, guests + Number(b.dataset.step)));
+  guestsOut.textContent = ar(guests);
+}));
+document.querySelectorAll('input[name="go"]').forEach(r => r.addEventListener('change', () => {
+  countBox.classList.toggle('is-off', $('input[name="go"]:checked').value === 'no');
+}));
+$('#rsvpForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.currentTarget, name = f.name.value.trim(), yes = f.go.value === 'yes';
+  if (!name) return toast('اكتب اسمك الأول');
+  sendWhatsApp(`✅ تأكيد حضور فرح أحمد وجنة\nالاسم: ${name}\n${yes ? `هحضر إن شاء الله\nعدد الأفراد: ${guests}` : 'للأسف مش هقدر أحضر، ألف مبروك'}`);
+  toast('هيفتح واتساب، دوس إرسال');
 });
 
-/* ===== لما الصفحة تتفتح جوه claude.ai ===== */
-// العارض هناك ما بيسمحش بتنزيل الملفات مباشرة، فبنستخدم بدائل.
-if (window.claude && typeof window.claude.use === 'function') {
-  // التقويم: رابط جوجل كالندر بدل ملف ics
-  const ymd = EVENT.date.replace(/-/g, '');
-  let dates;
-  if (EVENT.time) {
-    const s = new Date(startISO), e = new Date(s.getTime() + 3 * 36e5);
-    const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    dates = `${f(s)}/${f(e)}`;
-  } else {
-    const next = new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6) + 1));
-    dates = `${ymd}/${next.toISOString().slice(0, 10).replace(/-/g, '')}`;
-  }
-  const gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-    + `&text=${encodeURIComponent(EVENT.title)}&dates=${dates}`
-    + `&details=${encodeURIComponent('حضوركم يسعدنا وتكتمل به فرحتنا' + (EVENT.venue.mapUrl ? '\n' + EVENT.venue.mapUrl : ''))}`
-    + (venueFull ? `&location=${encodeURIComponent(venueFull)}` : '');
-  const old = $('#addCal'), link = document.createElement('a');
-  link.className = old.className; link.id = 'addCal'; link.textContent = old.textContent;
-  link.href = gcal; link.target = '_blank'; link.rel = 'noopener';
-  old.replaceWith(link);
-
-  // حفظ الكارت عن طريق خاصية التنزيل في claude.ai
-  const cardLink = document.querySelector('a[download]');
-  cardLink.addEventListener('click', async ev => {
-    ev.preventDefault();
-    try {
-      const downloads = await window.claude.use('downloads');
-      if (!downloads) return toast('الحفظ مش متاح هنا، اضغط مطولًا على الصورة واحفظها');
-      const blob = await (await fetch(cardLink.getAttribute('href'))).blob();
-      await downloads.save({ filename: 'ahmed-janna-wedding.jpg', data: blob });
-      toast('اتحفظ كارت الدعوة');
-    } catch (err) {
-      if (err && err.code !== 'declined') toast('الحفظ مش متاح دلوقتي، جرّب تاني بعد شوية');
-    }
-  });
-}
-
-let toastEl;
+let toastT;
 function toast(msg) {
-  if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
-  toastEl.textContent = msg; toastEl.classList.add('is-shown');
-  clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.remove('is-shown'), 3200);
+  const t = $('#toast'); t.textContent = msg; t.classList.add('is-shown');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('is-shown'), 3000);
 }
-
-/* ===== بتلات الورد ===== */
-const Petals = (() => {
-  const cv = $('#petals'), c = cv.getContext('2d');
-  let W, H, dpr, list = [], running = false, ambient = 0;
-  const colors = [['#b3182f', '#6b0d1c'], ['#9e1b32', '#4f0712'], ['#c62a42', '#7d0f20'], ['#e6c887', '#b98a3e']];
-  function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
-  }
-  addEventListener('resize', size); size();
-
-  function make(x, y, vx, vy, gold = Math.random() < .12) {
-    const col = gold ? colors[3] : colors[(Math.random() * 3) | 0];
-    return {
-      x, y, vx, vy, r: (gold ? 5 : 9 + Math.random() * 8) * dpr,
-      rot: Math.random() * 6.28, vr: (Math.random() - .5) * .06,
-      flip: Math.random() * 6.28, vf: .03 + Math.random() * .05,
-      sway: Math.random() * 6.28, col, gold, life: 1,
-    };
-  }
-  function drawPetal(p) {
-    c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(Math.cos(p.flip), 1);
-    const g = c.createLinearGradient(0, -p.r, 0, p.r);
-    g.addColorStop(0, p.col[0]); g.addColorStop(1, p.col[1]);
-    c.fillStyle = g; c.globalAlpha = Math.min(1, p.life) * .92;
-    c.beginPath();
-    if (p.gold) { c.arc(0, 0, p.r * .5, 0, 6.28); }
-    else {
-      c.moveTo(0, -p.r);
-      c.bezierCurveTo(p.r * .95, -p.r * .7, p.r * .75, p.r * .65, 0, p.r);
-      c.bezierCurveTo(-p.r * .75, p.r * .65, -p.r * .95, -p.r * .7, 0, -p.r);
-    }
-    c.fill(); c.restore();
-  }
-  function frame() {
-    c.clearRect(0, 0, W, H);
-    if (ambient && list.length < ambient && Math.random() < .03) {
-      list.push(make(Math.random() * W, -20 * dpr, (Math.random() - .5) * .4 * dpr, (.5 + Math.random() * .6) * dpr));
-    }
-    list = list.filter(p => p.y < H + 40 * dpr && p.life > 0);
-    for (const p of list) {
-      p.sway += .02; p.vy = Math.min(p.vy + .03 * dpr, 1.8 * dpr); p.vx *= .985;
-      p.x += p.vx + Math.sin(p.sway) * .5 * dpr; p.y += p.vy;
-      p.rot += p.vr; p.flip += p.vf;
-      drawPetal(p);
-    }
-    if (list.length || ambient) requestAnimationFrame(frame); else running = false;
-  }
-  function run() { if (!running) { running = true; requestAnimationFrame(frame); } }
-  return {
-    start() { if (reduceMotion) return; ambient = innerWidth < 600 ? 9 : 14; run(); },
-    burst(x, y, n) {
-      if (reduceMotion) n = Math.min(n, 8);
-      for (let i = 0; i < n; i++) {
-        const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, sp = (3 + Math.random() * 6) * dpr;
-        list.push(make(x * dpr, y * dpr, Math.cos(a) * sp, Math.sin(a) * sp));
-      }
-      run();
-    },
-    rain(n) {
-      if (reduceMotion) return;
-      for (let i = 0; i < n; i++) list.push(make(Math.random() * W, -Math.random() * H * .5, (Math.random() - .5) * dpr, (1 + Math.random()) * dpr));
-      run();
-    },
-  };
-})();
-
-/* ===== صواريخ الفرح ===== */
-const Fireworks = (() => {
-  const cv = $('#fireworks'), c = cv.getContext('2d');
-  let W, H, dpr, sparks = [], rockets = [], running = false;
-  const palette = ['#f3dc9c', '#e6c887', '#ffffff', '#ff8fa3', '#c62a42', '#ffd27a'];
-  function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
-  addEventListener('resize', size); size();
-  function launch() {
-    const x = W * (.15 + Math.random() * .7);
-    rockets.push({ x, y: H, vx: (Math.random() - .5) * 1.2 * dpr, vy: -(9 + Math.random() * 4) * dpr,
-      ty: H * (.12 + Math.random() * .3), col: palette[(Math.random() * palette.length) | 0] });
-  }
-  function explode(r) {
-    const n = 60 + (Math.random() * 40 | 0), heart = Math.random() < .35;
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2;
-      let vx, vy;
-      if (heart) { // شكل قلب
-        const hx = 16 * Math.pow(Math.sin(a), 3), hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
-        vx = hx * .28 * dpr; vy = hy * .28 * dpr;
-      } else { const sp = (2 + Math.random() * 4.5) * dpr; vx = Math.cos(a) * sp; vy = Math.sin(a) * sp; }
-      sparks.push({ x: r.x, y: r.y, vx, vy, life: 1, decay: .010 + Math.random() * .012, col: Math.random() < .25 ? '#ffffff' : r.col, s: (1.4 + Math.random() * 1.6) * dpr });
-    }
-  }
-  function frame() {
-    c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(0, 0, W, H);
-    c.globalCompositeOperation = 'lighter';
-    rockets = rockets.filter(r => {
-      r.x += r.vx; r.y += r.vy; r.vy *= .985;
-      c.fillStyle = r.col; c.globalAlpha = .9; c.beginPath(); c.arc(r.x, r.y, 2 * dpr, 0, 6.28); c.fill();
-      if (r.y <= r.ty || r.vy > -2 * dpr) { explode(r); return false; } return true;
-    });
-    sparks = sparks.filter(p => p.life > 0);
-    for (const p of sparks) {
-      p.vx *= .975; p.vy = p.vy * .975 + .045 * dpr; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
-      c.globalAlpha = Math.max(0, p.life); c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, p.s, 0, 6.28); c.fill();
-    }
-    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    if (rockets.length || sparks.length) requestAnimationFrame(frame);
-    else { running = false; c.clearRect(0, 0, W, H); }
-  }
-  return {
-    show(n) {
-      if (reduceMotion) return;
-      for (let i = 0; i < n; i++) setTimeout(() => {
-        launch(); if (window.Sound && Sound.pop) Sound.pop();
-        if (!running) { running = true; requestAnimationFrame(frame); }
-      }, i * 380 + Math.random() * 200);
-    },
-  };
-})();
